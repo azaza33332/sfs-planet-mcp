@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sfs-planet-mcp"
+version = "3.5.0"
+description = "SFS 1.6 planet config MCP server (stdio, offline)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+render = ["pillow"]
+texturegen = ["numpy", "pillow"]
+
+[project.scripts]
+sfs-planet-mcp = "sfs_generator.mcp_server:main"
+
+[tool.setuptools.package-data]
+sfs_generator = ["heightmaps/*.txt", "game_presets/*.json", "shape_luts/*.txt", "agent_schema.json"]
+
+[tool.setuptools.packages.find]
+include = ["sfs_generator*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "E701", "E702", "UP009", "UP031"]
+
+[tool.ruff.lint.per-file-ignores]
+"sfs_generator/mcp_server.py" = ["E402"]

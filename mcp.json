@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "sfs-planet": {
+      "type": "stdio",
+      "command": "sfs-planet-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}
